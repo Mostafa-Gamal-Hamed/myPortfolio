@@ -16,7 +16,7 @@ class AboutSeeder extends Seeder
         About::firstOrCreate([], [
             'title' => 'About Me',
             'intro' => 'Application Security Engineer',
-            'description' => 'My professional background...',
+            'description' => 'My work combines PHP and Laravel development with secure code review, access control testing and continuous security checks.',
         ]);
     }
 }
