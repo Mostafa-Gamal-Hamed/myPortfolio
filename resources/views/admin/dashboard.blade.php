@@ -3,20 +3,21 @@
 <h1>Portfolio</h1>
 <div class="tiles">
 <a class="panel" href="{{ route('admin.about.edit') }}">About <strong>↗</strong></a>
+<a class="panel" href="{{ route('admin.resume.edit') }}">Résumé <strong>↗</strong></a>
+<a class="panel" href="{{ route('admin.social.edit') }}">Social links <strong>↗</strong></a>
 @foreach($sections as $section)
 <a class="panel" href="{{ route('admin.list',$section) }}">{{ ucfirst($section) }} <strong>{{ $counts[$section] ?? 0 }}</strong></a>
 @endforeach
 <a class="panel" href="#inbox">Inbox <strong>↓</strong></a>
 </div>
 <h2>Public profile</h2>
-<form class="panel fields" action="{{ route('admin.profile') }}" method="post" enctype="multipart/form-data">
+<form class="panel fields" action="{{ route('admin.profile') }}" method="post">
     @csrf
     @method('PATCH')
-    @foreach(['name','role','location','email','github','linkedin'] as $key)
+    @foreach(['name','role','location'] as $key)
     <label>{{ ucfirst($key) }}<input required name="{{ $key }}" value="{{ old($key,$profile->$key) }}"></label>
     @endforeach
     <label class="full">Introduction<textarea name="intro" required rows="4">{{ old('intro',$profile->intro) }}</textarea></label>
-    <label class="full">Replace public résumé (PDF, up to 5 MB)<input type="file" name="cv" accept=".pdf"></label>
     <button class="btn">Save profile</button>
 </form>
 <h2 id="inbox">Inbox</h2>

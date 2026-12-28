@@ -2,11 +2,14 @@
 @section('body')
 <div class="bar">
     <h1>{{ ucfirst($section) }}</h1>
-    <a class="btn" href="{{ route('admin.create',$section) }}">Add entry</a>
+    <a class="btn" href="{{ route('admin.create',$section) }}">Add {{ config('portfolio.'.$section.'.singular') }}</a>
 </div>
 @forelse($items as $item)
 <div class="bar panel">
     <div><small>{{ $item->published ? 'Published' : 'Draft' }} · Order {{ $item->position }}</small><h3>{{ $item->title }}</h3></div>
+    @if($item->published)
+        <a href="{{ in_array($section,['blogs','projects']) ? route('detail',[$section,$item->id]) : route('home').'#'.$section }}" target="_blank" rel="noopener">View ↗</a>
+    @endif
     <a class="textlink" href="{{ route('admin.edit',[$section,$item->id]) }}">Edit</a>
     @include('admin.delete',['action'=>route('admin.delete',[$section,$item->id])])
 </div>

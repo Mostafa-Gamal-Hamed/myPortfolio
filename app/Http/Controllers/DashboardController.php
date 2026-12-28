@@ -8,11 +8,9 @@ use Illuminate\Support\Facades\Storage;
 
 class DashboardController extends Controller
 {
-    private const SECTIONS = ['skills','projects','experience','education','certifications','blogs'];
-
     private function entries(string $section)
     {
-        abort_unless(in_array($section, self::SECTIONS, true), 404);
+        abort_unless(in_array($section, array_keys(config('portfolio')), true), 404);
 
         return DB::table('entries')->where('section', $section);
     }
@@ -26,7 +24,7 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'profile' => DB::table('profiles')->find(1),
-            'sections' => self::SECTIONS,
+            'sections' => array_keys(config('portfolio')),
             'counts' => DB::table('entries')->selectRaw('section, count(*) as total')->groupBy('section')->pluck('total','section'),
             'messages' => DB::table('messages')->orderByDesc('id')->simplePaginate(10),
         ]);
@@ -86,24 +84,62 @@ class DashboardController extends Controller
             'name' => 'required|string|max:100',
             'role' => 'required|string|max:160',
             'location' => 'required|string|max:100',
+            'intro' => 'required|string|max:1000',
+        ]);
+        DB::table('profiles')->where('id', 1)->update($data);
+
+        return back()->with('success', 'Profile updated.');
+    }
+
+    public function social()
+    {
+        return view('admin.social', ['profile' => DB::table('profiles')->find(1)]);
+    }
+
+    public function updateSocial(Request $request)
+    {
+        $links = $request->validate([
             'email' => 'required|email|max:254',
             'github' => 'required|url:https|max:500',
             'linkedin' => 'required|url:https|max:500',
-            'intro' => 'required|string|max:1000',
-            'cv' => 'nullable|file|mimes:pdf|extensions:pdf|max:5120',
         ]);
-        $profile = DB::table('profiles')->where('id', 1);
-        $old = $profile->value('cv');
-        unset($data['cv']);
-        if ($request->hasFile('cv')) {
-            $data['cv'] = $request->file('cv')->store('resumes', 'local');
-            abort_unless($data['cv'], 500);
-        }
-        $profile->update($data);
-        if ($old && isset($data['cv'])) {
-            Storage::disk('local')->delete($old);
+        DB::table('profiles')->where('id', 1)->update($links);
+
+        return redirect()->route('admin.social.edit')->with('success', 'Social links updated.');
+    }
+
+    public function resume()
+    {
+        return view('admin.resume', [
+            'uploaded' => (bool) DB::table('profiles')->where('id', 1)->value('cv'),
+        ]);
+    }
+
+    public function replaceResume(Request $request)
+    {
+        $request->validate(['cv' => 'required|file|mimes:pdf|extensions:pdf|max:5120']);
+        $disk = Storage::disk('local');
+        $path = $request->file('cv')->store('resumes', 'local');
+        abort_unless($path, 500);
+
+        try {
+            $old = DB::transaction(function () use ($path) {
+                $profile = DB::table('profiles')->where('id', 1);
+                $row = (clone $profile)->lockForUpdate()->first();
+                abort_unless($row, 404);
+                $profile->update(['cv' => $path]);
+
+                return $row->cv;
+            });
+        } catch (\Throwable $exception) {
+            $disk->delete($path);
+            throw $exception;
         }
 
-        return back()->with('success', 'Profile updated.');
+        if ($old && $old !== $path) {
+            $disk->delete($old);
+        }
+
+        return redirect()->route('admin.resume.edit')->with('success', 'Your new résumé is live.');
     }
 }

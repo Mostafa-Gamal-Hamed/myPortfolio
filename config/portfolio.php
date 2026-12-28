@@ -1,0 +1,58 @@
+<?php
+
+return [
+    'skills' => [
+        'singular' => 'skill',
+        'title' => 'Skill or group name',
+        'label' => 'Category',
+        'summary' => 'Description',
+        'body' => 'Examples of use',
+        'tags' => 'Related skills',
+        'url' => 'Reference URL',
+    ],
+    'projects' => [
+        'singular' => 'project',
+        'title' => 'Project name',
+        'label' => 'Project type or status',
+        'summary' => 'Project summary',
+        'body' => 'Case study',
+        'tags' => 'Tech stack',
+        'url' => 'Repository or demo URL',
+    ],
+    'blogs' => [
+        'singular' => 'article',
+        'title' => 'Headline',
+        'label' => 'Category',
+        'summary' => 'Excerpt',
+        'body' => 'Article body',
+        'tags' => 'Topics',
+        'url' => 'Source URL',
+    ],
+    'experience' => [
+        'singular' => 'position',
+        'title' => 'Job title',
+        'label' => 'Dates and location',
+        'summary' => 'Company',
+        'body' => 'Responsibilities and results',
+        'tags' => 'Tools',
+        'url' => 'Company URL',
+    ],
+    'certifications' => [
+        'singular' => 'certification',
+        'title' => 'Certificate name',
+        'label' => 'Issuer',
+        'summary' => 'Credential details',
+        'body' => 'Training highlights',
+        'tags' => 'Skills covered',
+        'url' => 'Verification URL',
+    ],
+    'education' => [
+        'singular' => 'qualification',
+        'title' => 'Degree',
+        'label' => 'Dates and location',
+        'summary' => 'Institution',
+        'body' => 'Course details',
+        'tags' => 'Subjects',
+        'url' => 'Institution URL',
+    ],
+];
