@@ -23,3 +23,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pipx run semgrep scan --config p/php --error app routes
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, sqlite3, pdo_sqlite
+          coverage: none
+      - run: |
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+          php artisan db:seed --class=AboutSeeder --force
+          npm install --prefix /tmp/browser --ignore-scripts playwright-core@1.56.1
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/server.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/ >/dev/null
+          NODE_PATH=/tmp/browser/node_modules node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-previews
+          path: previews/
