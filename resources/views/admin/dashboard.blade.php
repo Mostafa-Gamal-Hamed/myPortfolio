@@ -6,7 +6,7 @@
 <a class="panel" href="{{ route('admin.resume.edit') }}">Résumé <strong>↗</strong></a>
 <a class="panel" href="{{ route('admin.social.edit') }}">Social links <strong>↗</strong></a>
 @foreach($sections as $section)
-<a class="panel" href="{{ route('admin.list',$section) }}">{{ ucfirst($section) }} <strong>{{ $counts[$section] ?? 0 }}</strong></a>
+<a class="panel" href="{{ route('admin.'.$section.'.index') }}">{{ ucfirst($section) }} <strong>{{ $counts[$section] ?? 0 }}</strong></a>
 @endforeach
 <a class="panel" href="#inbox">Inbox <strong>↓</strong></a>
 </div>

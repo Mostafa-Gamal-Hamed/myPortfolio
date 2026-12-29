@@ -9,7 +9,7 @@
         @endif
         @include('pages.tags')
         @if(in_array($section,['projects','blogs']))
-            <a class="textlink" href="{{ route('detail',[$section,$entry->id]) }}">{{ $section === 'blogs' ? 'Read article' : 'View project' }} →</a>
+            <a class="textlink" href="{{ route($section.'.show',$entry->id) }}">{{ $section === 'blogs' ? 'Read article' : 'View project' }} →</a>
         @elseif($entry->url)
             <a class="textlink" href="{{ $entry->url }}">Learn more ↗</a>
         @endif

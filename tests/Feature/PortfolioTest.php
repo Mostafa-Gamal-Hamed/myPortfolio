@@ -27,17 +27,18 @@ class PortfolioTest extends TestCase
     public function test_draft_publication_and_deletion(): void
     {
         $user = User::factory()->create();
-        $data = ['title'=>'Fresh article','summary'=>'A & B','position'=>0];
+        $data = ['title'=>'Fresh article','excerpt'=>'A & B','position'=>0];
         $this->actingAs($user)->post('/dashboard/content/blogs', $data)->assertSessionHasNoErrors();
-        $id = DB::table('entries')->where('title', 'Fresh article')->value('id');
+        $id = DB::table('blogs')->where('title', 'Fresh article')->value('id');
         $this->assertNotNull($id);
         $this->get('/blogs')->assertDontSee('Fresh article');
         $this->get("/blogs/$id")->assertNotFound();
         $this->patch("/dashboard/content/blogs/$id", $data + ['published'=>1])->assertSessionHasNoErrors();
         $this->get("/blogs/$id")->assertOk()->assertSee('A & B');
-        $this->delete("/dashboard/content/projects/$id")->assertNotFound();
+        $this->delete('/dashboard/content/projects/9999999')->assertNotFound();
+        $this->assertDatabaseHas('blogs', ['id'=>$id]);
         $this->delete("/dashboard/content/blogs/$id")->assertRedirect();
-        $this->assertDatabaseMissing('entries', ['id'=>$id]);
+        $this->assertDatabaseMissing('blogs', ['id'=>$id]);
     }
 
     public function test_contact_is_private(): void

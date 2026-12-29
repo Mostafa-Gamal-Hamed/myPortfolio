@@ -2,6 +2,7 @@
 
 return [
     'skills' => [
+        'columns' => ['name', 'category', 'description', 'examples', 'related_skills', 'reference_url'],
         'singular' => 'skill',
         'title' => 'Skill or group name',
         'label' => 'Category',
@@ -11,6 +12,7 @@ return [
         'url' => 'Reference URL',
     ],
     'projects' => [
+        'columns' => ['title', 'status', 'summary', 'case_study', 'technologies', 'project_url'],
         'singular' => 'project',
         'title' => 'Project name',
         'label' => 'Project type or status',
@@ -20,6 +22,7 @@ return [
         'url' => 'Repository or demo URL',
     ],
     'blogs' => [
+        'columns' => ['title', 'category', 'excerpt', 'content', 'topics', 'source_url'],
         'singular' => 'article',
         'title' => 'Headline',
         'label' => 'Category',
@@ -29,6 +32,7 @@ return [
         'url' => 'Source URL',
     ],
     'experience' => [
+        'columns' => ['job_title', 'period', 'company', 'responsibilities', 'tools', 'company_url'],
         'singular' => 'position',
         'title' => 'Job title',
         'label' => 'Dates and location',
@@ -38,6 +42,7 @@ return [
         'url' => 'Company URL',
     ],
     'certifications' => [
+        'columns' => ['name', 'issuer', 'description', 'highlights', 'skills', 'verification_url'],
         'singular' => 'certification',
         'title' => 'Certificate name',
         'label' => 'Issuer',
@@ -47,6 +52,7 @@ return [
         'url' => 'Verification URL',
     ],
     'education' => [
+        'columns' => ['degree', 'period', 'institution', 'details', 'subjects', 'institution_url'],
         'singular' => 'qualification',
         'title' => 'Degree',
         'label' => 'Dates and location',
