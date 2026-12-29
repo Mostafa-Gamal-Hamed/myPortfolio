@@ -26,18 +26,19 @@ class PortfolioManagementTest extends TestCase
         $this->get($base)->assertRedirect(route('login'));
         $this->actingAs(User::factory()->create());
         $this->get($base.'/create')->assertOk();
-        $data = ['title'=>'Portfolio sample', 'summary'=>'First version', 'published'=>1, 'position'=>0];
+        [$title, , $summary] = config("portfolio.$section.columns");
+        $data = [$title=>'Portfolio sample', $summary=>'First version', 'published'=>1, 'position'=>0];
         $this->post($base, $data)->assertSessionHasNoErrors()->assertRedirect($base);
-        $id = DB::table('entries')->where('section', $section)->where('title', $data['title'])->value('id');
+        $id = DB::table($section)->where($title, $data[$title])->value('id');
         $this->assertNotNull($id);
-        $this->get($base)->assertOk()->assertSee($data['title']);
+        $this->get($base)->assertOk()->assertSee($data[$title]);
         $this->get("$base/$id/edit")->assertOk()->assertSee('First version');
-        $data['title'] = 'Revised sample';
+        $data[$title] = 'Revised sample';
         $this->patch("$base/$id", $data)->assertSessionHasNoErrors()->assertRedirect($base);
         $public = $section === 'blogs' ? '/blogs' : '/';
         $this->get($public)->assertOk()->assertSee('Revised sample');
         $this->delete("$base/$id")->assertRedirect($base);
-        $this->assertDatabaseMissing('entries', ['id'=>$id]);
+        $this->assertDatabaseMissing($section, ['id'=>$id]);
         $this->get($public)->assertDontSee('Revised sample');
     }
 
