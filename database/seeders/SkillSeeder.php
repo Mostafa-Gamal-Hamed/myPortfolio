@@ -20,7 +20,7 @@ class SkillSeeder extends Seeder
                 'category' => null,
                 'description' => 'Identify weaknesses and validate security boundaries.',
                 'examples' => null,
-                'related_skills' => 'OWASP Top 10, Threat Modeling, Secure Code Review, REST API Security, Access Control, Business Logic',
+                'related_skills' => 'OWASP Top 10, Secure SDLC, Threat Modeling, Secure Code Review, REST API Security, Web Pentesting, Access Control, Business Logic',
                 'reference_url' => null,
                 'position' => 0,
                 'published' => true,

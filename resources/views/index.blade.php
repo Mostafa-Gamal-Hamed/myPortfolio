@@ -82,7 +82,7 @@ $order-&gt;<span class="fn">update</span>(
             </div>
         </section>
         @endif
-@foreach(['projects'=>'Selected projects','skills'=>'Technical skills','experience'=>'Professional experience','education'=>'Education','certifications'=>'Certifications & training','blogs'=>'Technical blog'] as $section=>$heading)
+@foreach(['projects'=>'Selected projects','skills'=>'Technical skills','experience'=>'Professional experience','certifications'=>'Certifications & training','education'=>'Education','blogs'=>'Technical blog'] as $section=>$heading)
     @php($items = $groups->get($section, collect()))
     @if($items->isNotEmpty())
     <section class="section {{ $loop->odd ? 'alt' : '' }}" id="{{ $section === 'blogs' ? 'blog' : $section }}">

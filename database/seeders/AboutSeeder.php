@@ -15,8 +15,10 @@ class AboutSeeder extends Seeder
     {
         About::firstOrCreate([], [
             'title' => 'About Me',
-            'intro' => 'Application Security Engineer',
-            'description' => 'My work combines PHP and Laravel development with secure code review, access control testing and continuous security checks.',
+            'intro' => 'Application Security Engineer | Secure Code Review | Web Penetration Testing',
+            'description' => 'Application Security-focused engineer with 3+ years of professional experience in web development using PHP, Laravel, and JavaScript.
+            Experienced in secure code review, web application vulnerability assessment, and security testing of authentication, authorization, business logic, and REST APIs.
+            Familiar with OWASP Top 10 risks and security testing tools, including Burp Suite, OWASP ZAP, and Snyk. Leverages a strong software development background to identify application-level security weaknesses and recommend practical remediation strategies.',
         ]);
     }
 }
